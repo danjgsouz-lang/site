@@ -1,13 +1,9 @@
-'use client'
-
 import { CheckCircle, MessageCircle } from 'lucide-react'
-import { engineer, contactInfo, authorityCredentials } from '@/data/content'
+import { engineer, authorityCredentials } from '@/data/content'
+import WhatsAppLink from '@/components/WhatsAppLink'
+import { DEFAULT_MESSAGE } from '@/lib/whatsapp'
 
-export default function Authority() {
-  const handleWhatsAppClick = () => {
-    window.open(contactInfo.whatsappLink, '_blank')
-  }
-
+export default function Authority({ message = DEFAULT_MESSAGE }) {
   return (
     <section className="py-24 bg-white">
       <div className="container mx-auto px-4">
@@ -69,13 +65,14 @@ export default function Authority() {
               </div>
 
               <div>
-                <button 
-                  onClick={handleWhatsAppClick}
-                  className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl px-10 py-8 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] w-full md:w-auto flex items-center justify-center"
+                <WhatsAppLink
+                  message={message}
+                  location="engenheiro"
+                  className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl px-10 py-6 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] w-full md:w-auto flex items-center justify-center"
                 >
                   <MessageCircle className="mr-3" size={24} />
                   Falar com Engenheiro Agora
-                </button>
+                </WhatsAppLink>
               </div>
             </div>
           </div>

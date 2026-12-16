@@ -1,20 +1,7 @@
-'use client'
-
 import { MessageCircle, ArrowRight } from 'lucide-react'
-import { contactInfo } from '@/data/content'
+import WhatsAppLink from '@/components/WhatsAppLink'
 
 export default function FinalCTA() {
-  const scrollToContact = () => {
-    const element = document.querySelector('#contato')
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const handleWhatsAppClick = () => {
-    window.open(contactInfo.whatsappLink, '_blank')
-  }
-
   return (
     <section className="py-24 bg-gradient-to-br from-[#0A1F44] to-[#102A5C] relative overflow-hidden">
       <div className="absolute inset-0 opacity-5">
@@ -33,21 +20,21 @@ export default function FinalCTA() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <button 
-              onClick={handleWhatsAppClick}
-              className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-2xl px-12 py-10 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] flex items-center justify-center"
+            <WhatsAppLink
+              location="chamada-final"
+              className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-2xl px-12 py-8 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] flex items-center justify-center"
             >
               <MessageCircle className="mr-3" size={28} />
               Falar com Especialista no WhatsApp
-            </button>
-            
-            <button 
-              onClick={scrollToContact}
-              className="bg-white/10 hover:bg-white/20 text-white border-2 border-white font-bold text-2xl px-12 py-10 rounded-xl backdrop-blur-sm transition-all duration-300 hover:scale-105 flex items-center justify-center"
+            </WhatsAppLink>
+
+            <a
+              href="#contato"
+              className="bg-white/10 hover:bg-white/20 text-white border-2 border-white font-bold text-2xl px-12 py-8 rounded-xl backdrop-blur-sm transition-all duration-300 hover:scale-105 flex items-center justify-center"
             >
-              Solicitar Diagnóstico Técnico
+              Solicitar Diagnóstico Gratuito
               <ArrowRight className="ml-3" size={28} />
-            </button>
+            </a>
           </div>
         </div>
       </div>
