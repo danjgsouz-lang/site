@@ -1,5 +1,3 @@
-'use client'
-
 import { Flame, ClipboardCheck, Settings, Droplet, AirVent, Baby, Truck, Wrench, ShieldAlert, ChefHat } from 'lucide-react'
 import { services } from '@/data/content'
 
@@ -16,13 +14,17 @@ const iconMap = {
   'chef-hat': ChefHat,
 }
 
+// Os três serviços principais têm página própria (FeaturedServices); aqui ficam os demais.
+const featuredAnchors = ['nr13', 'nr12', 'incendio']
+const otherServices = services.filter((s) => !featuredAnchors.includes(s.anchor))
+
 export default function Services() {
   return (
-    <section id="servicos" className="py-24 bg-white">
+    <section id="outros-servicos" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-[#0A1F44] mb-6">
-            Serviços de Engenharia e Conformidade Regulatória
+            Outros serviços de conformidade
           </h2>
           <p className="text-xl text-gray-600">
             Soluções completas para regularização e conformidade em Natal, Parnamirim e Grande Natal/RN
@@ -30,7 +32,7 @@ export default function Services() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {services.map((service) => {
+          {otherServices.map((service) => {
             const IconComponent = iconMap[service.icon]
             return (
               <div

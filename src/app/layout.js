@@ -1,24 +1,53 @@
 import Script from 'next/script'
 import './globals.css'
 import { Inter } from 'next/font/google'
+import Analytics from '@/components/Analytics'
+import { citiesServed } from '@/data/servicePages'
 
 const inter = Inter({ subsets: ['latin'] })
 
+const SITE_URL = 'https://www.sentinelengenharia.com.br'
+
+// Título e canonical de cada página são definidos nela mesma (page.js e [slug]/page.js).
 export const metadata = {
-  title: 'Sentinel Engenharia | Conformidade Regulatória — Grande Natal/RN',
-  description: 'Inspeções NR-13, adequação NR-12, projetos AVCB, PMOC e laudo de playground em Natal, Parnamirim e Grande Natal. Fale com um engenheiro especialista.',
-  keywords: 'NR-13 Natal, NR-12 Natal, inspeção vaso de pressão Natal, laudo playground Parnamirim, PMOC Grande Natal, conformidade regulatória RN, engenheiro mecânico Natal, AVCB Natal',
-  metadataBase: new URL('https://www.sentinelengenharia.com.br'),
-  alternates: { canonical: '/' },
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Sentinel Engenharia | PPCI/AVCB, NR-13 e NR-12 em Natal',
+    template: '%s | Sentinel Engenharia',
+  },
+  description:
+    'Projeto PPCI e AVCB/CLCB, inspeção NR-13 de vasos de pressão e adequação NR-12 em Natal, Parnamirim e Grande Natal. Diagnóstico inicial gratuito.',
+  keywords:
+    'NR-13 Natal, NR-12 Natal, inspeção vaso de pressão Natal, laudo playground Parnamirim, PMOC Grande Natal, conformidade regulatória RN, engenheiro mecânico Natal, AVCB Natal',
   openGraph: {
-    title: 'Sentinel Engenharia | Conformidade Regulatória — Grande Natal/RN',
-    description: 'Inspeções NR-13, adequação NR-12, projetos AVCB, PMOC e laudo de playground em Natal, Parnamirim e Grande Natal.',
-    url: 'https://www.sentinelengenharia.com.br',
     siteName: 'Sentinel Engenharia',
     locale: 'pt_BR',
     type: 'website',
   },
   robots: { index: true, follow: true },
+}
+
+// Dados estruturados do negócio local (ajudam o Google a entender empresa, região e contato).
+const localBusinessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Sentinel Engenharia',
+  url: SITE_URL,
+  telephone: '+55 84 99443-8083',
+  email: 'danilogomes@sentinelengenharia.com.br',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Parnamirim',
+    addressRegion: 'RN',
+    addressCountry: 'BR',
+  },
+  areaServed: citiesServed.map((name) => ({ '@type': 'City', name })),
+  founder: {
+    '@type': 'Person',
+    name: 'Danilo J. Gomes de Souza',
+    jobTitle: 'Engenheiro Mecânico e Engenheiro de Segurança do Trabalho',
+  },
+  sameAs: ['https://instagram.com/sentinelengenharia'],
 }
 
 export default function RootLayout({ children }) {
@@ -33,7 +62,14 @@ export default function RootLayout({ children }) {
           gtag('config', 'G-Q4TCKK8Y33');
         `}</Script>
       </head>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+        <Analytics />
+        {children}
+      </body>
     </html>
   )
 }

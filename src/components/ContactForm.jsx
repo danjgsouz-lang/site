@@ -3,8 +3,11 @@
 import { useState } from 'react'
 import { Send, CheckCircle } from 'lucide-react'
 import { contactInfo } from '@/data/content'
+import { whatsappLink } from '@/lib/whatsapp'
+import { trackEvent } from '@/lib/track'
 
-export default function ContactForm() {
+// service / serviceLabel: preenchidos nas páginas de serviço, para saber a origem do lead.
+export default function ContactForm({ service = 'home', serviceLabel = '' }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -12,8 +15,8 @@ export default function ContactForm() {
     company: '',
     message: ''
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
+  const [waUrl, setWaUrl] = useState('')
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -23,23 +26,25 @@ export default function ContactForm() {
     }))
   }
 
-  const handleSubmit = async (e) => {
+  // O site não tem backend: ao enviar, abrimos o WhatsApp com os dados já preenchidos,
+  // para o pedido chegar de fato. (Guardar os leads direto no CRM exige um backend; fica como próximo passo.)
+  const handleSubmit = (e) => {
     e.preventDefault()
-    setIsSubmitting(true)
 
-    // Simular envio (em produção, integrar com API)
-    setTimeout(() => {
-      setSubmitStatus('success')
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        company: '',
-        message: ''
-      })
-      setIsSubmitting(false)
-      setTimeout(() => setSubmitStatus(null), 5000)
-    }, 1000)
+    const lines = [
+      `Olá, sou ${formData.name}${formData.company ? ` (${formData.company})` : ''}.`,
+      `Vim pelo site e gostaria de um diagnóstico gratuito${serviceLabel ? ` de ${serviceLabel}` : ''}.`,
+      formData.message ? `Necessidade: ${formData.message}` : null,
+      `Telefone: ${formData.phone}`,
+      formData.email ? `E-mail: ${formData.email}` : null,
+    ].filter(Boolean)
+    const url = whatsappLink(lines.join('\n'))
+
+    trackEvent('generate_lead', { method: 'form_whatsapp', service })
+    window.open(url, '_blank', 'noopener,noreferrer')
+    setWaUrl(url)
+    setSubmitStatus('success')
+    setFormData({ name: '', phone: '', email: '', company: '', message: '' })
   }
 
   return (
@@ -48,7 +53,7 @@ export default function ContactForm() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-[#0A1F44] mb-6">
-              Solicite Seu Diagnóstico Técnico
+              Solicite seu diagnóstico técnico gratuito
             </h2>
             <p className="text-xl text-gray-600">
               Resposta em até 24 horas. Sem compromisso.
@@ -137,16 +142,23 @@ export default function ContactForm() {
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl py-8 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  className="w-full bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl py-6 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] flex items-center justify-center"
                 >
-                  {isSubmitting ? 'Enviando...' : 'Solicitar Diagnóstico Técnico'}
+                  Solicitar Diagnóstico Gratuito
                   <Send className="ml-3" size={24} />
                 </button>
+                <p className="text-sm text-gray-500 text-center">
+                  Ao enviar, abrimos o WhatsApp com os seus dados já preenchidos. É só tocar em enviar.
+                </p>
 
                 {submitStatus === 'success' && (
                   <div className="bg-green-50 border-l-4 border-green-500 p-4 rounded">
-                    <p className="text-green-700">Diagnóstico técnico solicitado com sucesso! Entraremos em contato em até 24 horas.</p>
+                    <p className="text-green-700">
+                      Abrimos o WhatsApp com os seus dados. Envie a mensagem para concluir o pedido.{' '}
+                      <a href={waUrl} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                        Se não abriu, toque aqui.
+                      </a>
+                    </p>
                   </div>
                 )}
               </form>

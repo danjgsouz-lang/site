@@ -1,7 +1,6 @@
-'use client'
-
 import { AlertTriangle, FileX, AlertOctagon, XCircle, MessageCircle } from 'lucide-react'
-import { problems, contactInfo } from '@/data/content'
+import { problems } from '@/data/content'
+import WhatsAppLink from '@/components/WhatsAppLink'
 
 const iconMap = {
   'alert-triangle': AlertTriangle,
@@ -56,16 +55,13 @@ export default function Problems() {
               A Sentinel Engenharia atua para garantir que seu negócio esteja 100% regularizado e apto a operar.
             </h3>
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-              <a 
-                href={contactInfo.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppLink
+                location="riscos"
+                className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl px-12 py-6 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] w-full sm:w-auto flex items-center justify-center"
               >
-                <button className="bg-[#C9A14A] hover:bg-[#E0B85A] text-[#0A1F44] font-bold text-xl px-12 py-8 rounded-xl shadow-2xl hover:shadow-[#C9A14A]/50 transition-all duration-300 hover:scale-105 border-2 border-[#E0B85A] w-full sm:w-auto flex items-center justify-center">
-                  <MessageCircle className="mr-3" size={24} />
-                  Falar com Especialista Agora
-                </button>
-              </a>
+                <MessageCircle className="mr-3" size={24} />
+                Falar com Especialista Agora
+              </WhatsAppLink>
             </div>
           </div>
         </div>

@@ -1,26 +1,21 @@
-'use client'
-
+import Link from 'next/link'
 import { Phone } from 'lucide-react'
 import { contactInfo, engineer } from '@/data/content'
+import { servicePages } from '@/data/servicePages'
+import WhatsAppLink from '@/components/WhatsAppLink'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
-
-  const scrollToSection = (href) => {
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
+  const linkClass = 'text-gray-300 hover:text-[#C9A14A] transition-colors duration-300'
 
   return (
     <footer className="bg-[#0A1F44] text-white pt-16 pb-8">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          <div className="lg:col-span-2">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_f66a8976-6ebf-41ce-94b5-4024522eadf8/artifacts/79t1eo0r_Cart%C3%A3o%20nova%20logo%20%282%29.png" 
-              alt="Sentinel Engenharia" 
+          <div>
+            <img
+              src="https://customer-assets.emergentagent.com/job_f66a8976-6ebf-41ce-94b5-4024522eadf8/artifacts/79t1eo0r_Cart%C3%A3o%20nova%20logo%20%282%29.png"
+              alt="Sentinel Engenharia"
               className="h-12 w-auto mb-6"
             />
             <p className="text-gray-300 leading-relaxed max-w-md mb-6">
@@ -33,62 +28,45 @@ export default function Footer() {
           </div>
 
           <div>
+            <h3 className="text-[#C9A14A] font-bold text-lg mb-4">Serviços</h3>
+            <ul className="space-y-3">
+              {servicePages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/${page.slug}/`} className={linkClass}>
+                    {page.shortTitle}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#outros-servicos" className={linkClass}>
+                  Outros serviços
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
             <h3 className="text-[#C9A14A] font-bold text-lg mb-4">Links Rápidos</h3>
             <ul className="space-y-3">
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#hero')}
-                  className="text-gray-300 hover:text-[#C9A14A] transition-colors duration-300"
-                >
-                  Início
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#servicos')}
-                  className="text-gray-300 hover:text-[#C9A14A] transition-colors duration-300"
-                >
-                  Serviços
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#diferenciais')}
-                  className="text-gray-300 hover:text-[#C9A14A] transition-colors duration-300"
-                >
-                  Diferenciais
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#processo')}
-                  className="text-gray-300 hover:text-[#C9A14A] transition-colors duration-300"
-                >
-                  Como Funciona
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => scrollToSection('#contato')}
-                  className="text-gray-300 hover:text-[#C9A14A] transition-colors duration-300"
-                >
-                  Contato
-                </button>
-              </li>
+              <li><Link href="/" className={linkClass}>Início</Link></li>
+              <li><Link href="/#diferenciais" className={linkClass}>Diferenciais</Link></li>
+              <li><Link href="/#processo" className={linkClass}>Como Funciona</Link></li>
+              <li><Link href="#contato" className={linkClass}>Contato</Link></li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-[#C9A14A] font-bold text-lg mb-4">Contato</h3>
             <div className="space-y-4">
-              <a 
-                href={contactInfo.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppLink
+                location="rodape"
                 className="flex items-center space-x-3 text-gray-300 hover:text-[#C9A14A] transition-colors duration-300 group"
               >
                 <Phone size={20} className="group-hover:scale-110 transition-transform duration-300" />
                 <span>{contactInfo.whatsappDisplay}</span>
+              </WhatsAppLink>
+              <a href={`mailto:${contactInfo.email}`} data-location="rodape" className={`${linkClass} block break-all text-sm`}>
+                {contactInfo.email}
               </a>
             </div>
           </div>
