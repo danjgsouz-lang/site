@@ -3,6 +3,7 @@ import './globals.css'
 import { Inter } from 'next/font/google'
 import Analytics from '@/components/Analytics'
 import { citiesServed } from '@/data/servicePages'
+import { PHONE_SCHEMA } from '@/lib/whatsapp'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -33,7 +34,7 @@ const localBusinessJsonLd = {
   '@type': 'ProfessionalService',
   name: 'Sentinel Engenharia',
   url: SITE_URL,
-  telephone: '+55 84 99443-8083',
+  telephone: PHONE_SCHEMA,
   email: 'danilogomes@sentinelengenharia.com.br',
   address: {
     '@type': 'PostalAddress',

@@ -1,7 +1,9 @@
+import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY, whatsappLink, DEFAULT_MESSAGE } from '@/lib/whatsapp'
+
 export const contactInfo = {
-  whatsapp: "5584994438083",
-  whatsappDisplay: "(84) 99443-8083",
-  whatsappLink: "https://wa.me/5584994438083?text=Ol%C3%A1%2C%20preciso%20de%20or%C3%A7amento%20para%20servi%C3%A7os%20de%20engenharia.%20Pode%20me%20ajudar%3F",
+  whatsapp: WHATSAPP_NUMBER,
+  whatsappDisplay: WHATSAPP_DISPLAY,
+  whatsappLink: whatsappLink(DEFAULT_MESSAGE),
   email: "danilogomes@sentinelengenharia.com.br",
   instagram: "@sentinelengenharia",
   instagramUrl: "https://instagram.com/sentinelengenharia"

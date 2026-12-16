@@ -4,7 +4,7 @@ import Header from '@/components/Header'
 import Authority from '@/components/Authority'
 import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
-import WhatsAppButton from '@/components/WhatsAppButton'
+import WhatsAppWidget from '@/components/WhatsAppWidget'
 import WhatsAppLink from '@/components/WhatsAppLink'
 import { engineer } from '@/data/content'
 import { servicePages, citiesServed } from '@/data/servicePages'
@@ -176,7 +176,7 @@ export default function ServicePage({ page }) {
 
       <ContactForm service={page.slug} serviceLabel={page.shortTitle} />
       <Footer />
-      <WhatsAppButton message={page.whatsappMessage} />
+      <WhatsAppWidget message={page.whatsappMessage} />
     </main>
   )
 }

@@ -10,7 +10,7 @@ import Authority from '@/components/Authority'
 import FinalCTA from '@/components/FinalCTA'
 import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
-import WhatsAppButton from '@/components/WhatsAppButton'
+import WhatsAppWidget from '@/components/WhatsAppWidget'
 
 const title = 'Sentinel Engenharia | PPCI/AVCB, NR-13 e NR-12 em Natal'
 const description =
@@ -45,7 +45,7 @@ export default function Home() {
       <FinalCTA />
       <ContactForm />
       <Footer />
-      <WhatsAppButton />
+      <WhatsAppWidget />
     </main>
   )
 }
