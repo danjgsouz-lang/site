@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google'
 import Analytics from '@/components/Analytics'
 import { citiesServed } from '@/data/servicePages'
 import { PHONE_SCHEMA } from '@/lib/whatsapp'
+import { contactInfo } from '@/data/content'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -35,7 +36,7 @@ const localBusinessJsonLd = {
   name: 'Sentinel Engenharia',
   url: SITE_URL,
   telephone: PHONE_SCHEMA,
-  email: 'danilogomes@sentinelengenharia.com.br',
+  email: contactInfo.email,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Parnamirim',

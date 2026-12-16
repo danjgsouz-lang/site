@@ -45,6 +45,28 @@ export default function ServicePage({ page }) {
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">{page.h1}</h1>
             <p className="text-lg md:text-xl text-gray-200 leading-relaxed mb-8">{page.intro}</p>
 
+            {page.highlights && (
+              <div className="mb-8">
+                <p className="text-[#C9A14A] font-bold mb-3">{page.highlightsTitle}</p>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {page.highlights.map((h) => (
+                    <div key={h.title} className="bg-white/10 border border-white/20 rounded-2xl p-5">
+                      <h2 className="text-xl font-bold text-white mb-1">{h.title}</h2>
+                      <p className="text-gray-200 text-base leading-relaxed mb-3">{h.text}</p>
+                      <WhatsAppLink
+                        message={h.whatsappMessage}
+                        location="destaque-servico"
+                        className="inline-flex items-center font-bold text-[#C9A14A] hover:text-[#E0B85A]"
+                      >
+                        Falar no WhatsApp
+                        <ArrowRight className="ml-2" size={18} />
+                      </WhatsAppLink>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <WhatsAppLink
                 message={page.whatsappMessage}
