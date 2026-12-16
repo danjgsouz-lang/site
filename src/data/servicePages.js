@@ -97,15 +97,28 @@ export const servicePages = [
     icon: 'clipboard-check',
     shortTitle: 'Inspeção NR-13 de vasos de pressão',
     cardSummary:
-      'Inspeção de vasos de pressão conforme a NR-13, com laudo assinado por engenheiro e ART.',
-    metaTitle: 'Inspeção NR-13 de Vaso de Pressão em Natal',
+      'Inspeção de vasos de pressão e laudo de compressores de ar conforme a NR-13, com ART. Também fazemos testes de estanqueidade.',
+    metaTitle: 'Laudo NR-13 de Compressor e Vaso de Pressão',
     metaDescription:
-      'Inspeção e laudo de vasos de pressão conforme a NR-13 em Natal, Parnamirim e Grande Natal. Engenheiro com certificação em inspeção NR-13. Diagnóstico inicial gratuito.',
-    h1: 'Inspeção NR-13 de vasos de pressão em Natal e Grande Natal',
+      'Laudo de compressores de ar e inspeção de vasos de pressão conforme a NR-13, e teste de estanqueidade, em Natal, Parnamirim e Grande Natal. Diagnóstico inicial gratuito.',
+    h1: 'Inspeção NR-13 de vasos de pressão e laudo de compressores em Natal e Grande Natal',
     intro:
-      'A NR-13 exige que vasos de pressão sejam inspecionados por profissional habilitado e que a documentação do equipamento esteja em dia. Sem isso, a empresa fica sujeita a autuação e o equipamento pode ser interditado. A Sentinel faz a inspeção, emite o laudo e orienta as correções. Nosso escopo na NR-13 é vaso de pressão: reservatórios de ar comprimido, autoclaves, vasos separadores e outros equipamentos enquadrados na norma.',
+      'A NR-13 exige que vasos de pressão sejam inspecionados por profissional habilitado e que a documentação do equipamento esteja em dia. Sem isso, a empresa fica sujeita a autuação e o equipamento pode ser interditado. A Sentinel faz a inspeção, emite o laudo e orienta as correções. Isso inclui o laudo de compressores de ar (o reservatório, ou pulmão, é um vaso de pressão), autoclaves, vasos separadores e outros equipamentos enquadrados na norma. Nosso escopo na NR-13 é vaso de pressão.',
+    highlightsTitle: 'Mais pedidos pelos clientes',
+    highlights: [
+      {
+        title: 'Laudo de compressores de ar',
+        text: 'Inspeção do reservatório (pulmão) do compressor conforme a NR-13, com laudo assinado por engenheiro e ART.',
+        whatsappMessage: 'Olá, vim pelo site e preciso de laudo de compressor de ar (reservatório). Pode me atender?',
+      },
+      {
+        title: 'Teste de estanqueidade',
+        text: 'Teste de estanqueidade em sistemas de gás de indústrias, condomínios e estabelecimentos comerciais, com laudo e ART.',
+        whatsappMessage: 'Olá, vim pelo site e preciso de teste de estanqueidade. Pode me atender?',
+      },
+    ],
     whatsappMessage:
-      'Olá, vim pelo site e preciso de inspeção NR-13 de vaso de pressão. Pode me atender?',
+      'Olá, vim pelo site e preciso de laudo NR-13 (vaso de pressão ou compressor). Pode me atender?',
     whoNeedsTitle: 'Quando você precisa deste serviço',
     whoNeeds: [
       'Indústria, oficina ou comércio com compressor de ar e reservatório (pulmão)',
@@ -152,6 +165,14 @@ export const servicePages = [
       {
         q: 'Meu compressor com reservatório precisa de inspeção?',
         a: 'Na maioria dos casos o reservatório de ar comprimido é um vaso de pressão enquadrado na NR-13. A exigência depende da pressão e do volume. Envie a foto da placa do reservatório pelo WhatsApp e confirmamos o enquadramento.',
+      },
+      {
+        q: 'Vocês fazem laudo de compressor de ar?',
+        a: 'Sim. O reservatório (pulmão) do compressor é um vaso de pressão, e a inspeção e o laudo seguem a NR-13, com ART. Envie a foto da placa do reservatório pelo WhatsApp que informamos o enquadramento e o orçamento.',
+      },
+      {
+        q: 'Vocês fazem teste de estanqueidade?',
+        a: 'Sim. O teste de estanqueidade verifica se um sistema, como uma rede de gás, mantém a pressão sem vazamentos. Fazemos em sistemas de gás de indústrias, condomínios e estabelecimentos comerciais, com laudo e ART.',
       },
       {
         q: 'Vocês inspecionam caldeiras?',

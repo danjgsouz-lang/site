@@ -4,7 +4,7 @@ export const contactInfo = {
   whatsapp: WHATSAPP_NUMBER,
   whatsappDisplay: WHATSAPP_DISPLAY,
   whatsappLink: whatsappLink(DEFAULT_MESSAGE),
-  email: "danilogomes@sentinelengenharia.com.br",
+  email: "contato@sentinelengenharia.com.br",
   instagram: "@sentinelengenharia",
   instagramUrl: "https://instagram.com/sentinelengenharia"
 };
