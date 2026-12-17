@@ -27,6 +27,8 @@ export const metadata = {
     type: 'website',
   },
   robots: { index: true, follow: true },
+  // Verificação de propriedade no Google Search Console (método tag HTML)
+  verification: { google: 'vgZOzNi3kI0TVm_h4FPQ6gUtmWCvEy3fDZLHtRogurs' },
 }
 
 // Dados estruturados do negócio local (ajudam o Google a entender empresa, região e contato).
