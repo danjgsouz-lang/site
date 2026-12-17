@@ -96,6 +96,7 @@ export const servicePages = [
     anchor: 'nr13',
     icon: 'clipboard-check',
     shortTitle: 'Inspeção NR-13 de vasos de pressão',
+    homeTitle: 'NR-13: vasos de pressão e laudo de compressores',
     cardSummary:
       'Inspeção de vasos de pressão e laudo de compressores de ar conforme a NR-13, com ART. Também fazemos testes de estanqueidade.',
     metaTitle: 'Laudo NR-13 de Compressor e Vaso de Pressão',
