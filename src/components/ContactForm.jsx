@@ -13,22 +13,24 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
     phone: '',
     email: '',
     company: '',
-    message: ''
+    message: '',
+    website: '', // honeypot
+    consent: false,
   })
   const [submitStatus, setSubmitStatus] = useState(null)
   const [waUrl, setWaUrl] = useState('')
 
   const handleChange = (e) => {
-    const { name, value } = e.target
+    const { name, value, type, checked } = e.target
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }))
   }
 
-  // O site não tem backend: ao enviar, abrimos o WhatsApp com os dados já preenchidos,
-  // para o pedido chegar de fato. (Guardar os leads direto no CRM exige um backend; fica como próximo passo.)
-  const handleSubmit = (e) => {
+  // Envia o lead para o CRM (/api/lead) e abre o WhatsApp com os dados.
+  // Se o CRM falhar, o WhatsApp continua funcionando: o pedido nunca se perde.
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     const lines = [
@@ -40,11 +42,23 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
     ].filter(Boolean)
     const url = whatsappLink(lines.join('\n'))
 
-    trackEvent('generate_lead', { method: 'form_whatsapp', service })
-    window.open(url, '_blank', 'noopener,noreferrer')
+    // abre a aba antes do await, senão o navegador bloqueia o pop-up
+    const win = window.open('', '_blank')
+    let crmOk = false
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, service }),
+      })
+      crmOk = res.ok
+    } catch {}
+
+    trackEvent('generate_lead', { method: 'form_crm_whatsapp', service, crm: crmOk ? 'ok' : 'fail' })
+    if (win) { win.opener = null; win.location.href = url } else { window.open(url, '_blank', 'noopener,noreferrer') }
     setWaUrl(url)
     setSubmitStatus('success')
-    setFormData({ name: '', phone: '', email: '', company: '', message: '' })
+    setFormData({ name: '', phone: '', email: '', company: '', message: '', website: '', consent: false })
   }
 
   return (
@@ -139,6 +153,20 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-[#C9A14A] focus:ring-2 focus:ring-[#C9A14A] focus:outline-none resize-none"
                   />
                 </div>
+
+                <input
+                  type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  value={formData.website} onChange={handleChange}
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
+
+                <label className="flex items-start gap-3 text-sm text-gray-600">
+                  <input
+                    type="checkbox" name="consent" required checked={formData.consent} onChange={handleChange}
+                    className="mt-1 h-4 w-4 accent-[#C9A14A]"
+                  />
+                  <span>Concordo que a Sentinel Engenharia use meus dados para responder a este pedido (LGPD — Lei Geral de Proteção de Dados).</span>
+                </label>
 
                 <button
                   type="submit"
