@@ -1,6 +1,10 @@
 import { CheckCircle, ArrowRight, MessageCircle } from 'lucide-react'
 import { heroStats } from '@/data/content'
 import WhatsAppLink from '@/components/WhatsAppLink'
+import { servicePages } from '@/data/servicePages'
+
+// Serviços mais pedidos que ficam dentro da NR-13: aparecem já na primeira tela.
+const topRequests = servicePages.find((p) => p.highlights)?.highlights ?? []
 
 export default function Hero() {
   return (
@@ -23,6 +27,22 @@ export default function Hero() {
                 Regularize seu negócio antes que a fiscalização chegue. Projeto, inspeção e laudo com engenheiro responsável e acompanhamento até a aprovação. O diagnóstico inicial é gratuito.
               </p>
             </div>
+
+            {topRequests.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold text-[#C9A14A]">Mais pedidos:</span>
+                {topRequests.map((item) => (
+                  <WhatsAppLink
+                    key={item.title}
+                    location="hero_chip"
+                    message={item.whatsappMessage}
+                    className="text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-[#C9A14A]/60 rounded-full px-4 py-1.5 transition-colors"
+                  >
+                    {item.title}
+                  </WhatsAppLink>
+                ))}
+              </div>
+            )}
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <WhatsAppLink

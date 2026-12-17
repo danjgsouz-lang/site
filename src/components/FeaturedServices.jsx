@@ -35,7 +35,7 @@ export default function FeaturedServices() {
                 <div className="bg-gradient-to-br from-[#0A1F44] to-[#102A5C] w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                   {Icon && <Icon className="text-[#C9A14A]" size={32} />}
                 </div>
-                <h3 className="text-2xl font-bold text-[#0A1F44] mb-3 leading-tight">{page.shortTitle}</h3>
+                <h3 className="text-2xl font-bold text-[#0A1F44] mb-3 leading-tight">{page.homeTitle || page.shortTitle}</h3>
                 <p className="text-gray-600 leading-relaxed mb-6 flex-1">{page.cardSummary}</p>
                 <span className="inline-flex items-center font-bold text-[#0A1F44] group-hover:text-[#C9A14A] transition-colors duration-300">
                   Ver como funciona
