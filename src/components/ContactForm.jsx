@@ -6,6 +6,16 @@ import { contactInfo } from '@/data/content'
 import { whatsappLink } from '@/lib/whatsapp'
 import { trackEvent } from '@/lib/track'
 
+// Opções do seletor. As chaves casam com o mapa SERVICES de /api/lead.
+const SERVICE_OPTIONS = [
+  ['projeto-ppci-avcb-clcb-natal', 'Projeto PPCI, AVCB ou CLCB'],
+  ['inspecao-nr-13-vaso-de-pressao-natal', 'NR-13: vaso de pressão'],
+  ['nr13-compressor', 'NR-13: laudo de compressor de ar'],
+  ['estanqueidade', 'Teste de estanqueidade em gás'],
+  ['adequacao-nr-12-natal', 'NR-12: adequação de máquinas'],
+  ['outro', 'Outro / não sei'],
+]
+
 // service / serviceLabel: preenchidos nas páginas de serviço, para saber a origem do lead.
 export default function ContactForm({ service = 'home', serviceLabel = '' }) {
   const [formData, setFormData] = useState({
@@ -16,6 +26,7 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
     message: '',
     website: '', // honeypot
     consent: false,
+    serviceChoice: SERVICE_OPTIONS.some(([k]) => k === service) ? service : '',
   })
   const [submitStatus, setSubmitStatus] = useState(null)
   const [waUrl, setWaUrl] = useState('')
@@ -33,9 +44,10 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
+    const chosenLabel = (SERVICE_OPTIONS.find(([k]) => k === formData.serviceChoice) || [])[1] || serviceLabel
     const lines = [
       `Olá, sou ${formData.name}${formData.company ? ` (${formData.company})` : ''}.`,
-      `Vim pelo site e gostaria de um diagnóstico gratuito${serviceLabel ? ` de ${serviceLabel}` : ''}.`,
+      `Vim pelo site e gostaria de um diagnóstico gratuito${chosenLabel ? ` de ${chosenLabel}` : ''}.`,
       formData.message ? `Necessidade: ${formData.message}` : null,
       `Telefone: ${formData.phone}`,
       formData.email ? `E-mail: ${formData.email}` : null,
@@ -49,7 +61,7 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, service }),
+        body: JSON.stringify({ ...formData, service: formData.serviceChoice || service }),
       })
       crmOk = res.ok
     } catch {}
@@ -58,7 +70,7 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
     if (win) { win.opener = null; win.location.href = url } else { window.open(url, '_blank', 'noopener,noreferrer') }
     setWaUrl(url)
     setSubmitStatus('success')
-    setFormData({ name: '', phone: '', email: '', company: '', message: '', website: '', consent: false })
+    setFormData({ name: '', phone: '', email: '', company: '', message: '', website: '', consent: false, serviceChoice: formData.serviceChoice })
   }
 
   return (
@@ -137,6 +149,24 @@ export default function ContactForm({ service = 'home', serviceLabel = '' }) {
                     placeholder="Nome da empresa"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-[#C9A14A] focus:ring-2 focus:ring-[#C9A14A] focus:outline-none"
                   />
+                </div>
+
+                <div>
+                  <label htmlFor="serviceChoice" className="block text-sm font-semibold text-[#0A1F44] mb-2">
+                    Serviço de interesse
+                  </label>
+                  <select
+                    id="serviceChoice"
+                    name="serviceChoice"
+                    value={formData.serviceChoice}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg bg-white focus:border-[#C9A14A] focus:ring-2 focus:ring-[#C9A14A] focus:outline-none"
+                  >
+                    <option value="">Selecione (opcional)</option>
+                    {SERVICE_OPTIONS.map(([key, label]) => (
+                      <option key={key} value={key}>{label}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
